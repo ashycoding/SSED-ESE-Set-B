@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ashycoding/food-ordering-backend:1.0.0
+          image: ashycoding/food-ordering-backend:1.0.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

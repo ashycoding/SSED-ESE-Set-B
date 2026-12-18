@@ -19,7 +19,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: ashycoding/food-ordering-backend:1.0.0
+    image: ashycoding/food-ordering-backend:1.0.1
     environment:
       SERVER_PORT: 8080
       MYSQL_HOST: mysql
