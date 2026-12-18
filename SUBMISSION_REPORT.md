@@ -10,10 +10,11 @@
 | **Application** | Online Food Ordering System (`Campus Eats` — Angular 18 + Spring Boot 3.3.5 + MySQL 8.0.40) |
 | **Forked GitHub Repository** | `https://github.com/ashycoding/SSED-ESE-Set-B` |
 | **Upstream Repository** | `https://github.com/atindeRR/SSED-ESE-Set-B` |
-| **Docker Hub Images** | `ashycoding/food-ordering-backend:1.0.1` (and `:1.0.0`), `ashycoding/food-ordering-frontend:1.0.0` |
+| **Docker Hub Images** | [`ashycoding/food-ordering-backend`](https://hub.docker.com/r/ashycoding/food-ordering-backend) (`:1.0.1`, `:1.0.0`) · [`ashycoding/food-ordering-frontend`](https://hub.docker.com/r/ashycoding/food-ordering-frontend) (`:1.0.0`) |
 | **Kubernetes Cluster** | Docker Desktop Kubernetes (`desktop-control-plane`, Kubernetes `v1.36.1`) |
 | **Namespaces** | `food-ordering` (app + DB), `monitoring` (Prometheus + Grafana) |
-| **Access URLs (`port-forward`)** | Frontend: `http://localhost:8081/` · Backend: `http://localhost:18080` · Prometheus: `http://localhost:19090` · Grafana: `http://localhost:13000` |
+| **Access URLs (`port-forward`)** | Frontend: `http://localhost:8081/` · Menu API: `http://localhost:8081/api/menu` · Orders API: `http://localhost:8081/api/orders` · Backend Health: `http://localhost:18080/health` · Actuator Health: `http://localhost:18080/actuator/health` · Metrics: `http://localhost:18080/actuator/prometheus` · Prometheus: `http://localhost:19090/targets` · Grafana Dashboard: `http://localhost:13000/d/food-ordering-perf/food-ordering-application-performance` · Grafana Alert Rule: `http://localhost:13000/alerting/grafana/food-ordering-high-p95-latency/view` |
+| **In-Cluster Service DNS** | Backend: `http://backend.food-ordering.svc.cluster.local:8080` · MySQL: `mysql.food-ordering.svc.cluster.local:3306` · Prometheus: `http://prometheus.monitoring.svc.cluster.local:9090` · Grafana: `http://grafana.monitoring.svc.cluster.local:3000` |
 
 ---
 

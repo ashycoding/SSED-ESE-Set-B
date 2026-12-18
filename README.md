@@ -344,7 +344,15 @@ kubectl get pods,svc -n monitoring
 - **University Roll Number:** `202401100400057`
 - **Forked Repository:** `https://github.com/ashycoding/SSED-ESE-Set-B`
 - **Target Upstream:** `https://github.com/atindeRR/SSED-ESE-Set-B`
-- **Docker Images:** `ashycoding/food-ordering-backend:1.0.1`, `ashycoding/food-ordering-frontend:1.0.0`
+- **Docker Hub Images:**
+  - `https://hub.docker.com/r/ashycoding/food-ordering-backend` (`ashycoding/food-ordering-backend:1.0.1`, `:1.0.0`)
+  - `https://hub.docker.com/r/ashycoding/food-ordering-frontend` (`ashycoding/food-ordering-frontend:1.0.0`)
 - **Deployment Details:** Docker Desktop Kubernetes (`food-ordering` and `monitoring` namespaces; MySQL `ClusterIP` + `1Gi` PVC, backend `ClusterIP` with `/health` probes and `ConfigMap`/`Secret`, frontend `NodePort 30088` + `port-forward`, Prometheus `v2.55.1`, Grafana `11.4.0`).
-- **Application & Monitoring URLs:** Frontend `http://localhost:8081/`, Prometheus `http://localhost:19090`, Grafana `http://localhost:13000`.
+- **Working URLs (`kubectl port-forward` & In-Cluster DNS):**
+  - Frontend UI: `http://localhost:8081/` (`GET /api/menu`, `POST /api/orders`, `/actuator/prometheus`)
+  - Backend Health & Metrics: `http://localhost:18080/health`, `http://localhost:18080/actuator/health`, `http://localhost:18080/actuator/prometheus`
+  - Prometheus UI & Targets: `http://localhost:19090/` and `http://localhost:19090/targets`
+  - Grafana Dashboard: `http://localhost:13000/d/food-ordering-perf/food-ordering-application-performance`
+  - Grafana Alert Rule: `http://localhost:13000/alerting/grafana/food-ordering-high-p95-latency/view`
+  - In-cluster DNS: `http://backend.food-ordering.svc.cluster.local:8080`, `mysql.food-ordering.svc.cluster.local:3306`, `http://prometheus.monitoring.svc.cluster.local:9090`
 - **Summary of Tasks Completed:** Q1 Part A multi-stage Dockerization & Docker Hub push; Q1 Part B Kubernetes manifests, persistence, Service DNS, probes & API verification; Q2 Prometheus scraping, 3 PromQL queries, **Food Ordering Application Performance** Grafana dashboard export, and guarded `p95 > 1s` for `2m` latency alert rule verified via controlled load test.
