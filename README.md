@@ -338,10 +338,10 @@ kubectl get pods,svc -n monitoring
 
 ---
 
-## Pull Request Description Template
+## Pull Request Description
 
-- **Student Name:** `<Your Full Name>`
-- **University Roll Number:** `<Your Roll Number>`
+- **Student Name:** `Ashok Gangwar`
+- **University Roll Number:** `202401100400057`
 - **Forked Repository:** `https://github.com/ashycoding/SSED-ESE-Set-B`
 - **Target Upstream:** `https://github.com/atindeRR/SSED-ESE-Set-B`
 - **Docker Images:** `ashycoding/food-ordering-backend:1.0.1`, `ashycoding/food-ordering-frontend:1.0.0`
